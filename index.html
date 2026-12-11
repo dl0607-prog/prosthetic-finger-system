@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>橡胶手指定制系统V1.0 - 毫米级生命复刻</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+            secondary: '#0ea5e9',
+            accent: '#3b82f6',
+            neutral: '#f1f5f9',
+            dark: '#0f172a',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .hover-scale {
+        transition: transform 0.3s ease;
+      }
+      .hover-scale:hover {
+        transform: scale(1.03);
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-dark">
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <span class="text-primary font-bold text-xl">仿生指定制</span>
+        </div>
+        <div class="hidden md:block">
+          <div class="flex items-center space-x-4">
+            <a href="#features" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-custom">技术亮点</a>
+            <a href="#scenarios" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-custom">应用场景</a>
+            <a href="#process" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-custom">定制流程</a>
+            <a href="#testimonials" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-custom">用户评价</a>
+            <a href="#faq" class="text-gray-700 hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-custom">常见问题</a>
+            <a href="#contact" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md text-sm font-medium transition-custom">立即咨询</a>
+          </div>
+        </div>
+        <div class="md:hidden">
+          <button id="menu-toggle" class="text-gray-700 hover:text-primary focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#features" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">技术亮点</a>
+        <a href="#scenarios" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">应用场景</a>
+        <a href="#process" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">定制流程</a>
+        <a href="#testimonials" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">用户评价</a>
+        <a href="#faq" class="text-gray-700 hover:text-primary block px-3 py-2 rounded-md text-base font-medium">常见问题</a>
+        <a href="#contact" class="bg-primary hover:bg-primary/90 text-white block px-3 py-2 rounded-md text-base font-medium text-center">立即咨询</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 英雄区 -->
+  <header class="relative pt-24 pb-20 md:pt-32 md:pb-28 overflow-hidden bg-gradient-to-br from-primary/10 to-secondary/10">
+    <div class="absolute inset-0 overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+      <div class="absolute left-1/4 bottom-10 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+    </div>
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="max-w-xl">
+          <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-dark mb-6">
+            毫米级生命复刻<br>
+            <span class="text-primary">第二人生，从指尖开始</span>
+          </h1>
+          <p class="text-lg text-gray-600 mb-8">
+            为手指缺损者定制会呼吸的生活伙伴，解决传统义指「贵、假、松」三大痛点，
+            重新定义仿生指技术新标准。
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#process" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-md text-base font-medium transition-custom shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30">
+              了解定制流程
+            </a>
+            <a href="#features" class="bg-white hover:bg-gray-50 text-primary border border-primary px-6 py-3 rounded-md text-base font-medium transition-custom">
+              探索技术亮点
+            </a>
+          </div>
+          <div class="mt-8 flex items-center space-x-4">
+            <div class="flex -space-x-2">
+              <img class="w-10 h-10 rounded-full border-2 border-white" src="https://picsum.photos/200/200?random=1" alt="用户头像">
+              <img class="w-10 h-10 rounded-full border-2 border-white" src="https://picsum.photos/200/200?random=2" alt="用户头像">
+              <img class="w-10 h-10 rounded-full border-2 border-white" src="https://picsum.photos/200/200?random=3" alt="用户头像">
+            </div>
+            <div>
+              <div class="flex items-center text-yellow-500 mb-1">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <span class="ml-1 text-gray-600">5.0</span>
+              </div>
+              <p class="text-sm text-gray-600">来自127位用户的真实评价</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="bg-white rounded-2xl shadow-2xl overflow-hidden hover-scale">
+            <img src="https://picsum.photos/800/600?random=10" alt="仿生指产品展示" class="w-full h-auto">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+              <div class="p-6">
+                <h3 class="text-white text-xl font-semibold mb-2">带着体温的尊严</h3>
+                <p class="text-white/90">内置热敏材料，32℃恒温触感</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-xl">
+            <div class="flex items-center space-x-3">
+              <div class="bg-green-100 p-3 rounded-full">
+                <i class="fa fa-certificate text-green-600 text-xl"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium">医疗器械一类认证</p>
+                <p class="text-xs text-gray-500">天祥生物相容性检测</p>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -top-4 -right-4 bg-white p-4 rounded-lg shadow-xl">
+            <div class="flex items-center space-x-3">
+              <div class="bg-blue-100 p-3 rounded-full">
+                <i class="fa fa-heart text-blue-600 text-xl"></i>
+              </div>
+              <div>
+                <p class="text-sm font-medium">抑郁量表评分</p>
+                <p class="text-xs text-gray-500">平均下降27%</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+        <path fill="#ffffff" fill-opacity="1" d="M0,192L48,186.7C96,181,192,171,288,181.3C384,192,480,224,576,224C672,224,768,192,864,170.7C960,149,1056,139,1152,144C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+      </svg>
+    </div>
+  </header>
+
+  <!-- 技术亮点 -->
+  <section id="features" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">技术引擎</h2>
+        <p class="text-gray-600 text-lg">5大核心技术，重新定义仿生指体验</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 技术点1 -->
+        <div class="bg-neutral rounded-xl p-6 shadow-lg hover-scale">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-scissors text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">AI残端扫描仪</h3>
+          <p class="text-gray-600 mb-4">手机3秒建模（误差＜0.1mm），自动规避神经血管束，生成「骨骼级适配」支撑结构。</p>
+          <div class="text-sm text-primary font-medium flex items-center">
+            <span>专利技术 ZL2025XXXXXX</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- 技术点2 -->
+        <div class="bg-neutral rounded-xl p-6 shadow-lg hover-scale">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-database text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">动态梯度硅胶</h3>
+          <p class="text-gray-600 mb-4">双密度记忆体（邵氏A10°+A40°），表层模拟真实触感，内层抗10万次屈伸不开裂。</p>
+          <div class="text-sm text-primary font-medium flex items-center">
+            <span>天祥认证</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- 技术点3 -->
+        <div class="bg-neutral rounded-xl p-6 shadow-lg hover-scale">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-magnet text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">磁吸快拆系统</h3>
+          <p class="text-gray-600 mb-4">N52级医用磁石+微型卡扣，5秒穿戴，支持游泳/健身，实测5kg拉力不脱落。</p>
+          <div class="text-sm text-primary font-medium flex items-center">
+            <span>专利结构</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- 技术点4 -->
+        <div class="bg-neutral rounded-xl p-6 shadow-lg hover-scale">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-paint-brush text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">2000+肤色数据库</h3>
+          <p class="text-gray-600 mb-4">亚洲专属光谱算法，动态光补偿技术，实现「室内外无差别隐痕」。</p>
+          <div class="text-sm text-primary font-medium flex items-center">
+            <span>用户盲测96%逼真度</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- 技术点5 -->
+        <div class="bg-neutral rounded-xl p-6 shadow-lg hover-scale">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-child text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">生长型设计</h3>
+          <p class="text-gray-600 mb-4">儿童款预留15%膨胀空间，随指节发育自动适配，避免1年1换的传统浪费。</p>
+          <div class="text-sm text-primary font-medium flex items-center">
+            <span>残联适配补贴指定款</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+
+        <!-- 技术点6 -->
+        <div class="bg-neutral rounded-xl p-6 shadow-lg hover-scale">
+          <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+            <i class="fa fa-thermometer-half text-primary text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-3">热敏恒温技术</h3>
+          <p class="text-gray-600 mb-4">内置热敏材料，保持32℃恒温触感，传递「活着的温度」，告别冰冷的义肢感受。</p>
+          <div class="text-sm text-primary font-medium flex items-center">
+            <span>专利技术</span>
+            <i class="fa fa-arrow-right ml-2"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 class="text-2xl font-bold mb-4">数据化表达</h3>
+            <div class="space-y-6">
+              <div class="flex">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-money text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg">成本革命</h4>
+                  <p class="text-gray-600">市场价1/5（3000元内），医保+残联补贴后＜800元</p>
+                </div>
+              </div>
+              <div class="flex">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-clock-o text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg">功能革命</h4>
+                  <p class="text-gray-600">日均佩戴14小时（传统产品6小时），水洗500次不褪色</p>
+                </div>
+              </div>
+              <div class="flex">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-heartbeat text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg">心理革命</h4>
+                  <p class="text-gray-600">用户抑郁量表评分平均下降27%（合作医院临床数据）</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="relative">
+            <img src="https://picsum.photos/600/400?random=20" alt="产品数据对比" class="rounded-xl shadow-lg w-full h-auto">
+            <div class="absolute -top-4 -right-4 bg-white p-4 rounded-lg shadow-xl">
+              <div class="flex items-center space-x-3">
+                <div class="bg-green-100 p-3 rounded-full">
+                  <i class="fa fa-check-circle text-green-600"></i>
+                </div>
+                <div>
+                  <p class="text-sm font-medium">云浮/江门试点</p>
+                  <p class="text-xs text-gray-500">127例，95%用户续购</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 应用场景 -->
+  <section id="scenarios" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">场景价值</h2>
+        <p class="text-gray-600 text-lg">真实用户的生活因我们而改变</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- 场景1 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale">
+          <img src="https://picsum.photos/600/400?random=31" alt="职场场景" class="w-full h-60 object-cover">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                <i class="fa fa-briefcase text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold">职场篇</h3>
+            </div>
+            <p class="text-gray-600 mb-4">"敲键盘时终于敢把手放在桌面上"</p>
+            <div class="flex items-center text-gray-500 text-sm">
+              <img src="https://picsum.photos/100/100?random=11" alt="程序员小李" class="w-10 h-10 rounded-full mr-3">
+              <div>
+                <p class="font-medium">程序员小李</p>
+                <p>中指缺损2年</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 场景2 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale">
+          <img src="https://picsum.photos/600/400?random=32" alt="社交场景" class="w-full h-60 object-cover">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                <i class="fa fa-users text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold">社交篇</h3>
+            </div>
+            <p class="text-gray-600 mb-4">"第一次主动伸手与人握手"</p>
+            <div class="flex items-center text-gray-500 text-sm">
+              <img src="https://picsum.photos/100/100?random=12" alt="教师陈女士" class="w-10 h-10 rounded-full mr-3">
+              <div>
+                <p class="font-medium">教师陈女士</p>
+                <p>食指先天缺失</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 场景3 -->
+        <div class="bg-white rounded-xl overflow-hidden shadow-lg hover-scale">
+          <img src="https://picsum.photos/600/400?random=33" alt="生活场景" class="w-full h-60 object-cover">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <div class="bg-blue-100 w-10 h-10 rounded-full flex items-center justify-center mr-3">
+                <i class="fa fa-home text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold">生活篇</h3>
+            </div>
+            <p class="text-gray-600 mb-4">"切菜颠勺不再漏汤"</p>
+            <div class="flex items-center text-gray-500 text-sm">
+              <img src="https://picsum.photos/100/100?random=13" alt="厨师老王" class="w-10 h-10 rounded-full mr-3">
+              <div>
+                <p class="font-medium">厨师老王</p>
+                <p>工伤断指</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="grid md:grid-cols-2">
+          <div class="p-8 md:p-12 flex flex-col justify-center">
+            <h3 class="text-2xl font-bold mb-4">信任体系</h3>
+            <div class="space-y-6">
+              <div class="flex">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-certificate text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg">三重认证</h4>
+                  <p class="text-gray-600">医疗器械一类认证+天祥生物相容性检测+残联适配推荐</p>
+                </div>
+              </div>
+              <div class="flex">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-stethoscope text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg">真实验证</h4>
+                  <p class="text-gray-600">云浮/江门试点127例，95%用户续购（复购率行业3倍）</p>
+                </div>
+              </div>
+              <div class="flex">
+                <div class="bg-primary/10 p-3 rounded-full mr-4">
+                  <i class="fa fa-heart text-primary"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-lg">公益背书</h4>
+                  <p class="text-gray-600">中国残联「助行工程」指定合作，每售出1套捐赠1%公益金</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-primary/5 p-8 md:p-12">
+            <h3 class="text-2xl font-bold mb-6">用户评价</h3>
+            <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+              <div class="flex items-center text-yellow-500 mb-3">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p class="text-gray-600 mb-4">"戴上之后几乎看不出来是假的，手感也很真实，工作的时候自信多了。"</p>
+              <div class="flex items-center">
+                <img src="https://picsum.photos/100/100?random=14" alt="张先生" class="w-10 h-10 rounded-full mr-3">
+                <div>
+                  <p class="font-medium">张先生</p>
+                  <p class="text-sm text-gray-500">使用6个月</p>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md">
+              <div class="flex items-center text-yellow-500 mb-3">
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+                <i class="fa fa-star"></i>
+              </div>
+              <p class="text-gray-600 mb-4">"孩子很喜欢，不仅外观逼真，而且随着手指生长还能继续使用，非常实用。"</p>
+              <div class="flex items-center">
+                <img src="https://picsum.photos/100/100?random=15" alt="李女士" class="w-10 h-10 rounded-full mr-3">
+                <div>
+                  <p class="font-medium">李女士</p>
+                  <p class="text-sm text-gray-500">为孩子购买</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 定制流程 -->
+  <section id="process" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">交互设计</h2>
+        <p class="text-gray-600 text-lg">您的个性化仿生指定制之旅</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="relative">
+        <!-- 进度线 -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gray-200 transform -translate-x-1/2"></div>
+        
+        <!-- 步骤1 -->
+        <div class="relative mb-12 md:mb-24">
+          <div class="md:flex items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <h3 class="text-xl font-semibold mb-2">手机扫码→3D建模</h3>
+              <p class="text-gray-600">含残端健康评估，3秒完成毫米级精度建模</p>
+            </div>
+            <div class="md:w-12 flex justify-center">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-10 shadow-lg">
+                <span class="font-bold">1</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+              <img src="https://picsum.photos/600/400?random=41" alt="3D建模" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+          </div>
+        </div>
+        
+        <!-- 步骤2 -->
+        <div class="relative mb-12 md:mb-24">
+          <div class="md:flex items-center">
+            <div class="md:w-1/2 md:pr-12 order-1 md:order-2">
+              <img src="https://picsum.photos/600/400?random=42" alt="肤色匹配" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+            <div class="md:w-12 flex justify-center order-2 md:order-1">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-10 shadow-lg">
+                <span class="font-bold">2</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-3 text-left mb-6 md:mb-0">
+              <h3 class="text-xl font-semibold mb-2">肤色匹配</h3>
+              <p class="text-gray-600">支持上传日常照片校准，2000+肤色数据库精准匹配</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 步骤3 -->
+        <div class="relative mb-12 md:mb-24">
+          <div class="md:flex items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <h3 class="text-xl font-semibold mb-2">个性化选择</h3>
+              <p class="text-gray-600">指纹复刻、指甲弧度、血管深浅等全方位定制</p>
+            </div>
+            <div class="md:w-12 flex justify-center">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-10 shadow-lg">
+                <span class="font-bold">3</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+              <img src="https://picsum.photos/600/400?random=43" alt="个性化选择" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+          </div>
+        </div>
+        
+        <!-- 步骤4 -->
+        <div class="relative mb-12 md:mb-24">
+          <div class="md:flex items-center">
+            <div class="md:w-1/2 md:pr-12 order-1 md:order-2">
+              <img src="https://picsum.photos/600/400?random=44" alt="极速交付" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+            <div class="md:w-12 flex justify-center order-2 md:order-1">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-10 shadow-lg">
+                <span class="font-bold">4</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12 order-3 text-left mb-6 md:mb-0">
+              <h3 class="text-xl font-semibold mb-2">72小时极速交付</h3>
+              <p class="text-gray-600">全国顺丰冷链配送，确保产品安全送达</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 步骤5 -->
+        <div class="relative">
+          <div class="md:flex items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <h3 class="text-xl font-semibold mb-2">终身维护</h3>
+              <p class="text-gray-600">免费更换损耗卡扣，提供长期技术支持</p>
+            </div>
+            <div class="md:w-12 flex justify-center">
+              <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center z-10 shadow-lg">
+                <span class="font-bold">5</span>
+              </div>
+            </div>
+            <div class="md:w-1/2 md:pl-12">
+              <img src="https://picsum.photos/600/400?random=45" alt="终身维护" class="rounded-xl shadow-lg w-full h-auto">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section id="faq" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">常见问题</h2>
+        <p class="text-gray-600 text-lg">您可能想了解的问题</p>
+        <div class="w-20 h-1 bg-primary mx-auto mt-6 rounded-full"></div>
+      </div>
+
+      <div class="max-w-3xl mx-auto">
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left font-medium flex justify-between items-center">
+              <span>仿生指适合哪些人群使用？</span>
+              <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 py-4 bg-gray-50 hidden">
+              <p class="text-gray-600">我们的仿生指主要适用于因工伤、先天缺陷或手术后导致手指缺损的人群。无论您是部分缺损还是完全缺失手指，我们都能为您提供个性化的解决方案。</p>
+            </div>
+          </div>
+          
+          <!-- FAQ 2 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left font-medium flex justify-between items-center">
+              <span>定制仿生指需要多长时间？</span>
+              <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 py-4 bg-gray-50 hidden">
+              <p class="text-gray-600">从您完成扫描和个性化选择到最终收到产品，通常需要72小时。我们采用极速生产流程和顺丰冷链配送，确保您尽快获得合适的仿生指。</p>
+            </div>
+          </div>
+          
+          <!-- FAQ 3 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left font-medium flex justify-between items-center">
+              <span>仿生指的使用寿命有多长？</span>
+              <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 py-4 bg-gray-50 hidden">
+              <p class="text-gray-600">我们的仿生指采用高品质材料制造，正常使用情况下可以使用2-3年。表层硅胶可能会因日常磨损需要定期更换，我们提供终身维护服务，包括免费更换损耗卡扣。</p>
+            </div>
+          </div>
+          
+          <!-- FAQ 4 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left font-medium flex justify-between items-center">
+              <span>仿生指可以水洗吗？</span>
+              <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 py-4 bg-gray-50 hidden">
+              <p class="text-gray-600">是的，我们的仿生指完全防水，可以正常水洗甚至游泳。采用特殊的密封设计和防水材料，确保产品在潮湿环境下依然保持良好性能。</p>
+            </div>
+          </div>
+          
+          <!-- FAQ 5 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left font-medium flex justify-between items-center">
+              <span>如何清洁和保养仿生指？</span>
+              <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 py-4 bg-gray-50 hidden">
+              <p class="text-gray-600">清洁仿生指非常简单，只需用温和的肥皂水清洗，然后用柔软的布擦干即可。避免使用刺激性化学物质或 abrasive materials。建议定期检查卡扣和连接件，确保其安全牢固。</p>
+            </div>
+          </div>
+          
+          <!-- FAQ 6 -->
+          <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <button class="faq-toggle w-full px-6 py-4 text-left font-medium flex justify-between items-center">
+              <span>仿生指是否可以医保报销？</span>
+              <i class="fa fa-chevron-down text-primary transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content px-6 py-4 bg-gray-50 hidden">
+              <p class="text-gray-600">我们的产品属于医疗器械一类，部分费用可以通过医保报销。此外，中国残联「助行工程」也提供补贴，具体报销比例和流程请咨询当地医保部门或残联。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我们 -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">联系我们</h2>
+          <p class="text-gray-600 text-lg mb-8">
+            无论您有任何疑问或需要更多信息，我们的专业团队随时为您提供帮助。
+            填写表单或通过以下方式联系我们，开启您的个性化仿生指定制之旅。
+          </p>
+          <div class="space-y-6">
+            <div class="flex items-start">
+              <div class="bg-primary/10 p-3 rounded-full mr-4">
+                <i class="fa fa-map-marker text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">总部地址</h3>
+                <p class="text-gray-600">广东省深圳市南山区科技园</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="bg-primary/10 p-3 rounded-full mr-4">
+                <i class="fa fa-phone text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">联系电话</h3>
+                <p class="text-gray-600">400-888-9999</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="bg-primary/10 p-3 rounded-full mr-4">
+                <i class="fa fa-envelope text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">电子邮箱</h3>
+                <p class="text-gray-600">contact@bionicfinger.com</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="bg-primary/10 p-3 rounded-full mr-4">
+                <i class="fa fa-clock-o text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">工作时间</h3>
+                <p class="text-gray-600">周一至周日 9:00-21:00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-8 shadow-xl">
+          <h3 class="text-2xl font-bold mb-6">免费咨询</h3>
+          <form>
+            <div class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">姓名</label>
+                <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的姓名">
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">电话</label>
+                <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的电话号码">
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">邮箱</label>
+                <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的电子邮箱">
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium text-gray-700 mb-1">留言</label>
+                <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="请输入您的咨询内容"></textarea>
+              </div>
+              <div class="pt-2">
+                <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-4 rounded-lg transition-custom shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30">
+                  提交咨询
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">仿生指定制</h3>
+          <p class="text-gray-400 mb-4">
+            为手指缺损者定制会呼吸的第二人生，毫米级生命复刻技术，重新定义仿生指体验。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-wechat"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white transition-custom">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+          <ul class="space-y-2">
+            <li><a href="#features" class="text-gray-400 hover:text-white transition-custom">技术亮点</a></li>
+            <li><a href="#scenarios" class="text-gray-400 hover:text-white transition-custom">应用场景</a></li>
+            <li><a href="#process" class="text-gray-400 hover:text-white transition-custom">定制流程</a></li>
+            <li><a href="#testimonials" class="text-gray-400 hover:text-white transition-custom">用户评价</a></li>
+            <li><a href="#faq" class="text-gray-400 hover:text-white transition-custom">常见问题</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">支持</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">售后服务</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">使用指南</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">保养维护</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">常见问题</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white transition-custom">联系我们</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">订阅通讯</h4>
+          <p class="text-gray-400 mb-4">订阅我们的通讯，获取最新产品信息和优惠活动。</p>
+          <form class="flex">
+            <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-dark">
+            <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-r-lg transition-custom">
+              订阅
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400 text-sm">© 2025 仿生指定制系统. 保留所有权利.</p>
+        <div class="mt-4 md:mt-0">
+          <ul class="flex space-x-6">
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">隐私政策</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">服务条款</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-custom">Cookie 政策</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 回到顶部按钮 -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-custom opacity-0 invisible">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+
+  <script>
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 100) {
+        navbar.classList.add('bg-white', 'shadow-md');
+        navbar.classList.remove('bg-white/90');
+      } else {
+        navbar.classList.remove('bg-white', 'shadow-md');
+        navbar.classList.add('bg-white/90');
+      }
+    });
+
+    // 移动端菜单切换
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // FAQ 切换
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    faqToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling;
+        const icon = toggle.querySelector('i');
+        
+        // 切换当前FAQ的显示状态
+        content.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+        
+        // 关闭其他打开的FAQ
+        faqToggles.forEach(otherToggle => {
+          if (otherToggle !== toggle) {
+            const otherContent = otherToggle.nextElementSibling;
+            const otherIcon = otherToggle.querySelector('i');
+            
+            if (!otherContent.classList.contains('hidden')) {
+              otherContent.classList.add('hidden');
+              otherIcon.classList.remove('rotate-180');
+            }
+          }
+        });
+      });
+    });
+
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          // 关闭移动菜单（如果打开）
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+          }
+          
+          // 滚动到目标位置
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // 回到顶部按钮
+    const backToTopButton = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopButton.classList.remove('opacity-0', 'invisible');
+        backToTopButton.classList.add('opacity-100', 'visible');
+      } else {
+        backToTopButton.classList.add('opacity-0', 'invisible');
+        backToTopButton.classList.remove('opacity-100', 'visible');
+      }
+    });
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // 表单提交
+    const contactForm = document.querySelector('#contact form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('感谢您的咨询，我们会尽快与您联系！');
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
+    
